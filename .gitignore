@@ -1,0 +1,15 @@
+# Maven
+target/
+pom.xml.backup
+
+# IDE and editor temporary files
+*.swp
+*.swo
+.*.swp
+.idea/
+.vscode/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example

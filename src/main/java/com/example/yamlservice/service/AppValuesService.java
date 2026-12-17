@@ -158,9 +158,18 @@ public class AppValuesService {
                 throw new YamlValidationException(
                         "All keys in AppValues must be strings, found: " + k.getClass().getSimpleName());
             }
+
+            if (((String) k).trim().isEmpty()) {
+                throw new YamlValidationException("AppValues contains a blank key");
+            }
             if (v == null) {
                 throw new YamlValidationException(
                         "Value for key '" + k + "' must not be null");
+            }
+
+            if (v instanceof String && ((String) v).trim().isEmpty()) {
+                throw new YamlValidationException(
+                    "Value for key '" + k + "' must not be blank");
             }
             if (v instanceof Map || v instanceof Iterable) {
                 throw new YamlValidationException(

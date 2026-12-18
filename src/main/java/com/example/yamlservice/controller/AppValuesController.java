@@ -27,6 +27,11 @@ public class AppValuesController {
         this.appValuesService = appValuesService;
     }
 
+    @GetMapping("/health/traffic")
+    public ResponseEntity<Map<String, String>> syntheticTraffic() {
+        return ResponseEntity.ok(Map.of("status", "UP"));
+    }
+
     /**
      * Return all key-value pairs from AppValues.
      */
